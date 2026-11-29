@@ -1,0 +1,100 @@
+{
+  "series_name": "{creator}",
+  "theme": "{niche theme}",
+  "caption_language": "English",
+  "ai_disclosure": "🤖 This video is AI-generated.",
+  "replicate_model": "google/veo-3.1-fast",
+  "shots": 4,
+  "reel_seconds": 31,
+  "cut_trim_seconds": 0.25,
+  "loop": true,
+  "end_card": "Comment RECIPE for full recipe",
+  "min_hours_between_posts": 3,
+  "reel_slot_hours_ist": [
+    13
+  ],
+  "reel_days": [
+    "Sunday"
+  ],
+  "video_inputs": {
+    "aspect_ratio": "9:16",
+    "duration": 8,
+    "resolution": "720p",
+    "generate_audio": true,
+    "negative_prompt": "cinematic colour grading, bokeh, fairy lights, string lights, Edison bulbs, sunset glow, slow motion, studio lighting, glossy CGI, plastic-looking food, cartoon, letterbox, black bars, borders, text, signboards, logos, watermark, faces"
+  },
+  "voiceover": {
+    "model": "minimax/speech-02-hd",
+    "voices": {
+      "male": "hindi_male_1_v2",
+      "female": "hindi_female_2_v1"
+    },
+    "inputs": {
+      "language_boost": "Hindi",
+      "emotion": "happy",
+      "audio_format": "wav"
+    },
+    "max_words": 72,
+    "start_seconds": 0.2,
+    "voice_volume": 1.6,
+    "background_volume": 0.6
+  },
+  "graph_api_version": "v24.0",
+  "replies": {
+    "days_back": 7,
+    "max_per_run": 30
+  },
+  "quality": {
+    "min_width": 720,
+    "min_seconds": 8,
+    "max_seconds": 90,
+    "min_mean_volume_db": -35
+  },
+  "free_reel": {
+    "days": [
+      "Wednesday",
+      "Friday"
+    ],
+    "image_model": "black-forest-labs/flux-1.1-pro-ultra",
+    "image_inputs": {
+      "aspect_ratio": "9:16",
+      "raw": true,
+      "output_format": "jpg",
+      "safety_tolerance": 2
+    },
+    "images": 8,
+    "seconds_per_image": 4.25,
+    "voices": {
+      "male": "hi-IN-MadhurNeural",
+      "female": "hi-IN-SwaraNeural"
+    },
+    "voice_rate": "+8%"
+  },
+  "show_badge": false,
+  "keyframes": {
+    "model": "black-forest-labs/flux-1.1-pro-ultra",
+    "inputs": {
+      "aspect_ratio": "9:16",
+      "raw": true,
+      "output_format": "jpg",
+      "safety_tolerance": 2
+    },
+    "style": "Candid, unedited iPhone photo taken by a customer at a real, busy working street-food stall. Natural, slightly uneven light, true-to-life colours, real textures and mess (oil, crumbs, dented steel, worn surfaces), slight motion blur, not a styled food photo, no bokeh lights, no text or signs. Scene: "
+  },
+  "edit": {
+    "max_seconds": 45,
+    "captions": 4,
+    "voiceover": true
+  },
+  "youtube": {
+    "enabled": true,
+    "category_id": "26"
+  },
+  "dm": {
+    "recipe_keyword": "INFO",
+    "ignore": []
+  },
+  "approval": {
+    "required": true
+  }
+}

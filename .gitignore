@@ -1,0 +1,12 @@
+node_modules/
+.expo/
+dist/
+web-build/
+*.log
+.env
+.env.*
+__pycache__/
+*.pyc
+.venv/
+venv/
+output/

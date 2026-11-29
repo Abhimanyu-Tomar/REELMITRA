@@ -1,0 +1,38 @@
+{
+  "label": "Pets",
+  "emoji": "🐶",
+  "theme": "happy, healthy pets: care tips, training and everyday moments",
+  "series": [
+    "Day in the life",
+    "Training in 7 days",
+    "Desi pet hacks",
+    "Vet-approved tip",
+    "Pet reacts",
+    "Adopt don't shop"
+  ],
+  "shot_plan": [
+    "the cutest or funniest moment",
+    "the problem or set-up",
+    "the tip or training step",
+    "the happy result"
+  ],
+  "look_examples": [
+    "Indian apartment living room in afternoon light, indie dog on a cotton dhurrie",
+    "colony lane at evening, street dog with a steel water bowl"
+  ],
+  "hook_examples": [
+    "Mera dog ye kaise seekha?",
+    "Garmi mein ye galti mat karna"
+  ],
+  "hashtag_strategy": "breed or indie dog/cat tags, city pet tags, pet care India tags",
+  "claims": "Animal welfare first: no unsafe stunts or human food that harms pets; health questions go to a vet.",
+  "keyword_cta": "TIPS",
+  "id": "pets",
+  "rules": [
+    "Every reel is original and generated or filmed by the creator; never reuse other creators' content.",
+    "First second shows the most satisfying or surprising moment; no intros or logos.",
+    "Hooks in the creator's language (Hinglish by default), leading with a craving, a problem or a challenge.",
+    "End with one specific question and a share prompt; never 'like and follow' bait.",
+    "Look like real phone footage of a real place: natural light, real textures, no glossy ad look, no fairy lights or bokeh, no text or signs inside the picture."
+  ]
+}

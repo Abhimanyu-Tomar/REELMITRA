@@ -1,0 +1,24 @@
+:root { --saffron:#FF6B2C; --ink:#17171A; --sub:#5f5f6b; --bg:#FAF8F5; --card:#fff; --line:#ECE8E2; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ink:#F5F5F7; --sub:#A8A8B3; --bg:#0E0E10; --card:#1B1B1F; --line:#2C2C33; } }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+nav { display:flex; justify-content:space-between; align-items:center; padding:18px 0; }
+.logo { font-weight:900; letter-spacing:.06em; color:var(--saffron); }
+a { color: var(--saffron); }
+.btn { display:inline-block; background:var(--saffron); color:#fff; font-weight:800; padding:14px 22px; border-radius:14px; text-decoration:none; border:0; font-size:16px; cursor:pointer; }
+.hero { padding: 40px 0 24px; display:grid; gap:32px; grid-template-columns: 1.2fr .8fr; align-items:center; }
+h1 { font-size: clamp(34px, 6vw, 58px); line-height:1.04; letter-spacing:-.03em; margin:0 0 14px; }
+.lead { font-size: 19px; color: var(--sub); max-width: 34em; }
+.phone { aspect-ratio: 9/19; border-radius: 34px; background: var(--card); border:1px solid var(--line); padding: 18px; box-shadow: 0 20px 60px rgba(0,0,0,.08); display:flex; flex-direction:column; gap:10px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; }
+.grid { display:grid; gap:12px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+section { padding: 34px 0; }
+h2 { font-size: 30px; letter-spacing:-.02em; margin: 0 0 16px; }
+.muted { color: var(--sub); }
+.price { font-size: 26px; font-weight: 900; color: var(--saffron); }
+form { display:grid; gap:10px; max-width: 460px; }
+input, select { font-size:16px; padding:13px 14px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--ink); }
+footer { padding: 30px 0 50px; color: var(--sub); font-size: 14px; }
+.legal h1 { font-size: 34px; } .legal h2 { font-size: 22px; margin-top: 26px; }
+@media (max-width: 760px) { .hero { grid-template-columns: 1fr; } .phone { max-width: 320px; margin: 0 auto; } }

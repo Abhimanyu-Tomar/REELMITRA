@@ -1,0 +1,38 @@
+{
+  "label": "Food",
+  "emoji": "🍛",
+  "theme": "recipes and street food, shown from first ingredient to the final bite",
+  "series": [
+    "Street-food recreation",
+    "Desi vs videshi",
+    "Under Rs 100",
+    "3 ingredients, 10 minutes",
+    "Hidden regional dish",
+    "Crispy & satisfying"
+  ],
+  "shot_plan": [
+    "finished dish at its most satisfying moment",
+    "key raw ingredients going in",
+    "main cooking step",
+    "plating and serving"
+  ],
+  "look_examples": [
+    "Juhu beach pav bhaji stall at 8 pm: huge blackened iron tawa, white tube light, steel plates",
+    "home kitchen at noon: steel kadai on a two-burner stove, window daylight, spice dabba"
+  ],
+  "hook_examples": [
+    "Ghar pe 10 rupaye ka vada pav?",
+    "Ye crunch sunke bhook lag gayi?"
+  ],
+  "hashtag_strategy": "city and region food tags, the dish (also in local script), Indian foodie tags",
+  "claims": "Only modest, well-known food facts (e.g. 'protein-rich'); no medical or weight-loss claims.",
+  "keyword_cta": "RECIPE",
+  "id": "food",
+  "rules": [
+    "Every reel is original and generated or filmed by the creator; never reuse other creators' content.",
+    "First second shows the most satisfying or surprising moment; no intros or logos.",
+    "Hooks in the creator's language (Hinglish by default), leading with a craving, a problem or a challenge.",
+    "End with one specific question and a share prompt; never 'like and follow' bait.",
+    "Look like real phone footage of a real place: natural light, real textures, no glossy ad look, no fairy lights or bokeh, no text or signs inside the picture."
+  ]
+}

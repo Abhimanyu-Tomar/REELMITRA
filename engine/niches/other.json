@@ -1,0 +1,37 @@
+{
+  "label": "Something else",
+  "emoji": "✨",
+  "theme": "the creator's own topic, explained simply with real-looking visuals",
+  "series": [
+    "How to",
+    "Myth vs fact",
+    "Before and after",
+    "Day in the life",
+    "Top 3",
+    "Ask me anything"
+  ],
+  "shot_plan": [
+    "the most interesting moment",
+    "the set-up",
+    "the main step",
+    "the result"
+  ],
+  "look_examples": [
+    "a real everyday Indian setting that fits the topic, natural light"
+  ],
+  "hook_examples": [
+    "Ye kisi ne nahi bataya",
+    "Sirf 30 second mein samjho"
+  ],
+  "hashtag_strategy": "topic tags, city tags, Indian creator tags",
+  "claims": "No false, medical or financial-advice claims.",
+  "keyword_cta": "INFO",
+  "id": "other",
+  "rules": [
+    "Every reel is original and generated or filmed by the creator; never reuse other creators' content.",
+    "First second shows the most satisfying or surprising moment; no intros or logos.",
+    "Hooks in the creator's language (Hinglish by default), leading with a craving, a problem or a challenge.",
+    "End with one specific question and a share prompt; never 'like and follow' bait.",
+    "Look like real phone footage of a real place: natural light, real textures, no glossy ad look, no fairy lights or bokeh, no text or signs inside the picture."
+  ]
+}

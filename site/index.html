@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReelMitra: your Instagram on autopilot</title>
+<meta name="description" content="An AI agent that plans, makes and posts reels for creators: food, beauty, fitness, spirituality, art, pets, travel. You approve every post.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <nav><span class="logo">REELMITRA</span><a class="btn" href="#join">Join the beta</a></nav>
+
+  <div class="hero">
+    <div>
+      <h1>Your Instagram, on autopilot.</h1>
+      <p class="lead">An AI agent made for creators. It turns your clips into reels, makes realistic reels for your niche, replies to comments and DMs, and learns what grows you. <b>You approve every post.</b></p>
+      <p><a class="btn" href="#join">Get early access, free</a></p>
+      <p class="muted">For food, beauty, fitness, spirituality, art, pets and travel pages. Android and iPhone.</p>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <b>Namaste 👋</b>
+      <div class="grid" style="grid-template-columns:1fr 1fr 1fr">
+        <div class="card"><b>1.2k</b><div class="muted" style="font-size:12px">followers</div></div>
+        <div class="card"><b>18k</b><div class="muted" style="font-size:12px">reach</div></div>
+        <div class="card"><b>132</b><div class="muted" style="font-size:12px">replies</div></div>
+      </div>
+      <div class="card"><b>New reel: Vada Pav</b><div class="muted">“Dadar ka 15 rupaye wala vada pav?”</div>
+        <div style="display:flex;gap:8px;margin-top:10px"><span class="btn" style="padding:8px 14px">Approve</span><span class="card" style="padding:8px 14px">Reject</span></div></div>
+      <div class="card">💡 Street-food reels get 6x the shares. Two more next week, at 1 pm.</div>
+    </div>
+  </div>
+
+  <section>
+    <h2>Three steps</h2>
+    <div class="grid">
+      <div class="card"><b>1. Pick your niche</b><p class="muted">The agent follows a playbook made for your kind of page.</p></div>
+      <div class="card"><b>2. Log in with Instagram</b><p class="muted">Official Instagram login. We never see your password.</p></div>
+      <div class="card"><b>3. Approve from a notification</b><p class="muted">Each reel pings your phone with Approve / Reject. Nothing posts without you.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What it does</h2>
+    <div class="grid">
+      <div class="card">🎬 <b>Edits your clips</b><p class="muted">Film on your phone. It adds the hook, captions, voice-over and hashtags.</p></div>
+      <div class="card">📸 <b>Makes realistic reels</b><p class="muted">When you have no clip, it makes one that looks like real phone footage.</p></div>
+      <div class="card">💬 <b>Replies for you</b><p class="muted">Comments and DMs answered in your language. Brand deals come to you.</p></div>
+      <div class="card">📈 <b>Learns what works</b><p class="muted">Daily insights steer the next reels toward what grows your page.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Simple pricing</h2>
+    <div class="grid">
+      <div class="card"><b>Free trial</b><div class="price">7 days</div><p class="muted">3 reels, unlimited clip edits, auto-replies.</p></div>
+      <div class="card"><b>Creator</b><div class="price">₹499/mo</div><p class="muted">12 photo-motion + 2 AI video reels, insights, collab finder.</p></div>
+      <div class="card"><b>Pro</b><div class="price">₹1,499/mo</div><p class="muted">30 photo-motion + 8 AI video reels, YouTube Shorts too.</p></div>
+    </div>
+  </section>
+
+  <section id="join">
+    <h2>Join the beta</h2>
+    <p class="muted">First 500 creators get a free month.</p>
+    <form id="waitlist">
+      <input name="contact" required minlength="3" maxlength="200" placeholder="Email or @instagram">
+      <select name="niche" required>
+        <option value="">Your niche</option><option>Food</option><option>Beauty</option><option>Fitness</option>
+        <option>Spirituality</option><option>Art & craft</option><option>Pets</option><option>Travel</option><option>Other</option>
+      </select>
+      <select name="followers"><option value="">Followers</option><option>Under 1k</option><option>1k-10k</option><option>10k-100k</option><option>100k+</option></select>
+      <button class="btn" type="submit">Get early access</button>
+      <p id="msg" class="muted" role="status"></p>
+    </form>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <div class="grid">
+      <div class="card"><b>Will it post without me?</b><p class="muted">No. By default every reel waits for your Approve.</p></div>
+      <div class="card"><b>Is my account safe?</b><p class="muted">It uses Instagram's official API. No password, no fake likes, follows or cold DMs.</p></div>
+      <div class="card"><b>Who owns the reels?</b><p class="muted">You do. AI-made reels are labelled as AI, as Instagram requires.</p></div>
+    </div>
+  </section>
+
+  <footer>© ReelMitra · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="data-deletion.html">Delete my data</a></footer>
+</div>
+<script>
+// Fill these from your Supabase project (Settings → API). The anon key is public by design;
+// the waitlist table only allows inserts.
+const SUPABASE_URL = '', SUPABASE_ANON_KEY = '';
+document.getElementById('waitlist').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = new FormData(e.target), msg = document.getElementById('msg');
+  const row = { contact: f.get('contact'), niche: f.get('niche'), followers: f.get('followers') || '',
+    source: new URLSearchParams(location.search).get('utm_source') || '' };
+  if (!SUPABASE_URL) { msg.textContent = 'Thanks! (Demo: not saved yet.)'; return; }
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/waitlist`, { method: 'POST',
+    headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+      'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row) });
+  msg.textContent = r.ok ? "You're in! We'll message you when your invite is ready." : 'Something went wrong. Try again.';
+  if (r.ok) e.target.reset();
+});
+</script>
+</body>
+</html>

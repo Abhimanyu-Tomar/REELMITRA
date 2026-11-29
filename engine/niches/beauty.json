@@ -1,0 +1,38 @@
+{
+  "label": "Beauty",
+  "emoji": "💄",
+  "theme": "makeup, skincare and hair routines anyone can follow, with honest results",
+  "series": [
+    "Get ready with me",
+    "Drugstore vs luxury",
+    "Under Rs 500 routine",
+    "One product, three looks",
+    "Fix this mistake",
+    "Festive look"
+  ],
+  "shot_plan": [
+    "final look reveal in natural light",
+    "products laid out (no brand logos readable)",
+    "application steps close-up",
+    "before/after side by side"
+  ],
+  "look_examples": [
+    "bedroom vanity by a window at 10 am, soft daylight, a messy tray of products",
+    "bathroom mirror with warm bulb light, steam on the glass"
+  ],
+  "hook_examples": [
+    "Sirf 3 products, 5 minute look?",
+    "Ye galti sab karte hain"
+  ],
+  "hashtag_strategy": "look or routine name, skin type, city beauty tags, Indian beauty tags",
+  "claims": "No skin-cure, whitening/fairness or medical claims; say results vary; never shame skin colour or body.",
+  "keyword_cta": "PRODUCTS",
+  "id": "beauty",
+  "rules": [
+    "Every reel is original and generated or filmed by the creator; never reuse other creators' content.",
+    "First second shows the most satisfying or surprising moment; no intros or logos.",
+    "Hooks in the creator's language (Hinglish by default), leading with a craving, a problem or a challenge.",
+    "End with one specific question and a share prompt; never 'like and follow' bait.",
+    "Look like real phone footage of a real place: natural light, real textures, no glossy ad look, no fairy lights or bokeh, no text or signs inside the picture."
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "label": "Art & craft",
+  "emoji": "🎨",
+  "theme": "art and craft made step by step, from blank page to finished piece",
+  "series": [
+    "Blank to finished",
+    "Traditional art (Madhubani, Warli...)",
+    "Under Rs 100 supplies",
+    "Fix your drawing",
+    "Speed vs slow",
+    "Gift ideas"
+  ],
+  "shot_plan": [
+    "the finished piece revealed",
+    "materials laid out",
+    "key technique close-up",
+    "final touches and display"
+  ],
+  "look_examples": [
+    "desk by a window, paper and brushes, paint water, afternoon daylight",
+    "floor workspace with a chatai mat, clay and tools, evening lamp"
+  ],
+  "hook_examples": [
+    "Sirf ek pencil se ye?",
+    "Madhubani 10 minute mein"
+  ],
+  "hashtag_strategy": "art style or medium, traditional art names, Indian artist tags",
+  "claims": "Credit traditional art forms and their regions; never copy other artists' work.",
+  "keyword_cta": "STEPS",
+  "id": "art",
+  "rules": [
+    "Every reel is original and generated or filmed by the creator; never reuse other creators' content.",
+    "First second shows the most satisfying or surprising moment; no intros or logos.",
+    "Hooks in the creator's language (Hinglish by default), leading with a craving, a problem or a challenge.",
+    "End with one specific question and a share prompt; never 'like and follow' bait.",
+    "Look like real phone footage of a real place: natural light, real textures, no glossy ad look, no fairy lights or bokeh, no text or signs inside the picture."
+  ]
+}

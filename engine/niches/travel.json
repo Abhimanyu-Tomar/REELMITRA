@@ -1,0 +1,38 @@
+{
+  "label": "Travel",
+  "emoji": "🧳",
+  "theme": "places worth visiting, how to get there and what it really costs",
+  "series": [
+    "Under Rs 5000 trip",
+    "Hidden place",
+    "Local food stop",
+    "Don't do this here",
+    "Best time to go",
+    "One day itinerary"
+  ],
+  "shot_plan": [
+    "the most breathtaking view",
+    "getting there (train, road, trek)",
+    "what to do and eat",
+    "the view again at golden hour"
+  ],
+  "look_examples": [
+    "Spiti valley road at noon, dusty bike, harsh mountain light",
+    "Kerala backwater homestay at dawn, wooden boat, mist"
+  ],
+  "hook_examples": [
+    "Sirf 5000 mein ye jagah?",
+    "Yahan koi nahi jata"
+  ],
+  "hashtag_strategy": "place, state, travel India tags, budget travel tags",
+  "claims": "Real costs and safety; no trespassing or unsafe stunts.",
+  "keyword_cta": "ITINERARY",
+  "id": "travel",
+  "rules": [
+    "Every reel is original and generated or filmed by the creator; never reuse other creators' content.",
+    "First second shows the most satisfying or surprising moment; no intros or logos.",
+    "Hooks in the creator's language (Hinglish by default), leading with a craving, a problem or a challenge.",
+    "End with one specific question and a share prompt; never 'like and follow' bait.",
+    "Look like real phone footage of a real place: natural light, real textures, no glossy ad look, no fairy lights or bokeh, no text or signs inside the picture."
+  ]
+}
