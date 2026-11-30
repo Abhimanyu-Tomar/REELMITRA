@@ -1,0 +1,38 @@
+# ReelMitra (working name)
+
+A mobile app (Expo: Android + iOS) that connects any creator's Instagram to an AI agent:
+it edits the creator's own clips into reels, makes realistic reels for their niche, posts
+only what the creator approves (push notification with Approve / Reject), replies to
+comments and DMs, and learns from insights. Built from **Chef** (`Abhimanyu-Tomar/chef`,
+private), the agent behind the owner's food page. README.md has the full picture and the
+launch checklist.
+
+## Layout
+- `app/` Expo app (SDK 58, expo-router, TypeScript). Demo mode with sample data while
+  `expo.extra.apiUrl` is empty. Check: `cd app && npx tsc --noEmit && npx expo lint`.
+  Expo changes every SDK: read the versioned docs (https://docs.expo.dev/versions/v58.0.0/)
+  before using an Expo API; install packages with `npx expo install`.
+- `backend/` FastAPI API (`app/main.py`) + worker (`app/worker.py`), Supabase via REST,
+  Instagram API with Instagram Login (`app/instagram.py`), Expo push (`app/push.py`).
+- `engine/` the reel engine: `chef_agent.py` is a copy of Chef's agent; `pipeline.py` and
+  `planner.py` drive it per creator with `niches/*.json`. Chef keeps settings in a module-level
+  CONFIG, so the worker runs one job at a time.
+- `supabase/migrations/` schema with row-level security. `site/` landing page + legal pages
+  (published to GitHub Pages by `.github/workflows/site.yml`). `marketing/` reel script, ads plan.
+
+## Rules
+- The repo is **public**: never commit secrets, keys, tokens or personal data. Secrets go in
+  the hosting provider's settings or GitHub repository secrets.
+- Never repost other creators' content; only the creator's own clips or generated reels.
+- Never automate cold DMs, follows or likes. Every reel waits for the creator's approval by
+  default. AI-made reels are labelled as AI; no medical, financial or miracle claims.
+- Rendering costs real money (Replicate): no test renders unless the owner asks.
+- The owner works from a phone: keep replies short and plain.
+
+## Status
+_Updated 30 Nov 2026._
+- v0 pushed: onboarding, Home (approvals, stats), Create (clip → reel), Settings, reel
+  preview; backend API + worker; engine tested on a beauty page with stand-in renders.
+- Next: Supabase sign-in in the app; port Chef's comment/DM replies, keyword DMs, insights.
+- Owner to-dos: Meta developer app + business verification + App Review (gates launch);
+  Supabase, Expo, Play and Apple accounts; ReelMitra Instagram account.
