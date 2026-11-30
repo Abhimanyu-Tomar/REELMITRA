@@ -40,7 +40,7 @@ _Updated 30 Nov 2026._
   numbers, per-reel stats, busiest hours, Claude's summary and actions; stored in `insights`
   (migration 0003), shown on Home, sent as a notification, and fed into the next reel's plan.
 - Website live at https://abhimanyu-tomar.github.io/REELMITRA/ (privacy, terms, data deletion).
-  The privacy contact email is still a placeholder: the owner picks it.
+  Public contact email (owner's choice, on the legal pages): reelmitra.app@gmail.com.
 - Next: accounts (Supabase, Meta app) to test with a real Instagram account.
 - Owner to-dos: Meta developer app + business verification + App Review (gates launch);
   Supabase, Expo, Play and Apple accounts; ReelMitra Instagram account.
