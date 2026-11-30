@@ -27,8 +27,9 @@ the reel pipeline, realism lessons, quality check and approval flow all come fro
    Veo, ~$5). Every reel goes through the quality check.
 3. The creator gets a push notification with **Approve / Reject** buttons. Approved reels are
    published through the Instagram API with the first comment.
-4. Comment/DM auto-replies, insights and the collab finder come from Chef next
-   (see "Roadmap").
+4. Every 30 minutes the worker answers new comments and DMs in the creator's language;
+   a comment with the niche's keyword (RECIPE, PRODUCTS, PLAN...) gets the details by DM, and
+   brand DMs reach the creator as a notification.
 
 ## Run it
 
@@ -73,9 +74,8 @@ Backend environment: `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, `PUBLIC_URL`, `IG_A
 - [ ] Waitlist live; ads test (`marketing/ads-plan.md`).
 
 ## Roadmap
-- Sign-in screen with Supabase Auth (email OTP / Google) to replace the demo session.
-- Port Chef's comment/DM replies, keyword DMs, daily insights and collab finder to the worker
-  (use Instagram webhooks instead of polling).
+- Done: email-code sign-in (Supabase Auth); comment/DM auto-replies and keyword DMs.
+- Port Chef's daily insights and collab finder; move replies to Instagram webhooks.
 - Per-creator best posting hour from insights; YouTube Shorts cross-posting.
 - Admin view: queue, costs per creator, failed jobs.
 

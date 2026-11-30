@@ -5,6 +5,7 @@ import { Switch, View } from 'react-native';
 import { Body, Brand, Button, Card, Label, Screen, Title } from '@/components/ui';
 import { FORMATS, NICHES } from '@/lib/niches';
 import { loadProfile, resetProfile, type Profile } from '@/lib/store';
+import { supabase } from '@/lib/supabase';
 
 function Toggle({ title, note, initial = true }: { title: string; note: string; initial?: boolean }) {
   const [on, setOn] = useState(initial);
@@ -40,7 +41,7 @@ export default function Settings() {
       <Label>Account</Label>
       <Button title="Change my setup" kind="secondary" onPress={() => router.push('/onboarding/niche')} />
       <Button title="Disconnect and start over" kind="danger" onPress={async () => {
-        await resetProfile(); router.replace('/onboarding');
+        await resetProfile(); await supabase?.auth.signOut(); router.replace('/onboarding');
       }} />
     </Screen>
   );

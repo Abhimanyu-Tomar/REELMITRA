@@ -6,7 +6,8 @@ npx expo start        # demo mode: sample data, no backend needed
 npx tsc --noEmit && npx expo lint
 ```
 
-Set `expo.extra.apiUrl` in `app.json` to the backend URL to leave demo mode, and run
+Set `expo.extra.apiUrl` (backend URL), `supabaseUrl` and `supabaseAnonKey` in `app.json`
+to leave demo mode (sign-in is skipped until Supabase is set), and run
 `npx eas-cli@latest init` to get the `projectId` push notifications need. Builds and store
 submission: `npx eas-cli@latest build --platform all` / `submit`.
 

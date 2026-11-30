@@ -1,6 +1,7 @@
 import Constants from 'expo-constants';
 
 import type { Profile } from './store';
+import { accessToken } from './supabase';
 
 // The backend's base URL comes from app.json -> expo.extra.apiUrl. With no URL the app runs
 // in demo mode with sample data, which is what the explainer reel is recorded from.
@@ -62,14 +63,10 @@ const demo: Dashboard = {
   ],
 };
 
-// The Supabase session token (set by the sign-in screen once Supabase Auth is wired in).
-let sessionToken = '';
-export function setSession(token: string) { sessionToken = token; }
-
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
   const r = await fetch(`${API_URL}${path}`, {
     ...init,
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${sessionToken}`,
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await accessToken()}`,
       ...(init?.headers ?? {}) },
   });
   if (!r.ok) throw new Error(`${r.status} ${await r.text()}`);

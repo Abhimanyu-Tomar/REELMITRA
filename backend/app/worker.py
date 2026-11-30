@@ -8,7 +8,7 @@ import traceback
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from . import db, instagram, push
+from . import db, instagram, push, replies
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # repo root, for engine/
 from engine import pipeline  # noqa: E402
@@ -76,6 +76,11 @@ def run(job: dict) -> None:
             link = instagram.publish_reel(user, url, reel["caption"], first)
             db.update("reels", {"status": "posted", "permalink": link}, id=reel["id"])
             push.notify(user, "Posted! 🎉", f"{reel['title']} is live.", reel_id=reel["id"])
+        elif kind == "reply":
+            replies.reply_comments(user)
+            replies.reply_dms(user)
+            db.insert("jobs", {"user_id": user, "kind": "reply",  # next run in 30 minutes
+                               "run_at": (datetime.now(timezone.utc) + timedelta(minutes=30)).isoformat()})
     finally:
         shutil.rmtree(work, ignore_errors=True)
 
@@ -84,7 +89,10 @@ def schedule_week() -> None:
     """Queue this week's reels for every creator who has none queued."""
     now = datetime.now(timezone.utc)
     for p in db.select("profiles"):
-        if db.select("jobs", user_id=p["id"], kind="make_reel", status="queued"):
+        connected = bool(db.select("instagram_accounts", user_id=p["id"]))
+        if connected and p["auto_replies"] and not db.select("jobs", user_id=p["id"], kind="reply", status="queued"):
+            db.insert("jobs", {"user_id": p["id"], "kind": "reply"})
+        if not connected or db.select("jobs", user_id=p["id"], kind="make_reel", status="queued"):
             continue
         fmts = [f for f in p["formats"] if f != "own_clip"] or ["photo_motion"]
         for i, day in enumerate(SLOTS.get(p["per_week"], SLOTS[3])):

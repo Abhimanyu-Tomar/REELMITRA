@@ -58,6 +58,8 @@
     },
     "extra": {
       "apiUrl": "",
+      "supabaseUrl": "",
+      "supabaseAnonKey": "",
       "eas": {
         "projectId": ""
       }

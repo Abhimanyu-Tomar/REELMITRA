@@ -33,7 +33,7 @@ export default function Welcome() {
         </Card>
       ))}
       <View style={{ marginTop: 12 }}>
-        <Button title="Set up my page · 2 minutes" onPress={() => router.push('/onboarding/niche')} />
+        <Button title="Set up my page · 2 minutes" onPress={() => router.push('/onboarding/signin')} />
       </View>
     </Screen>
   );

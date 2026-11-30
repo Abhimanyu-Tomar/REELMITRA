@@ -33,6 +33,9 @@ launch checklist.
 _Updated 30 Nov 2026._
 - v0 pushed: onboarding, Home (approvals, stats), Create (clip → reel), Settings, reel
   preview; backend API + worker; engine tested on a beauty page with stand-in renders.
-- Next: Supabase sign-in in the app; port Chef's comment/DM replies, keyword DMs, insights.
+- 30 Nov: email-code sign-in (Supabase Auth; skipped in demo mode); comment and DM
+  auto-replies with keyword DMs (`backend/app/replies.py`, a `reply` job every 30 minutes per
+  creator; brand DMs become push notifications). Tested with stand-in Instagram data.
+- Next: daily insights per creator, then accounts + Meta app to test with a real account.
 - Owner to-dos: Meta developer app + business verification + App Review (gates launch);
   Supabase, Expo, Play and Apple accounts; ReelMitra Instagram account.
