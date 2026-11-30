@@ -104,10 +104,13 @@ def reel_out(r: dict) -> dict:
 def dashboard(user: str = Depends(current_user)) -> dict:
     s = instagram.stats(user)
     reels = db.select("reels", user_id=user, order="created_at.desc", limit="20")
-    insight = db.select("jobs", user_id=user, kind="insights", status="done", order="created_at.desc", limit="1")
+    week = db.select("insights", user_id=user, order="day.desc", limit="7")
     return {"username": s.get("username", ""), "followers": s.get("followers_count", 0),
-            "followersChange": 0, "reach7d": 0, "repliesSent7d": 0,
-            "insight": (insight[0]["payload"].get("summary") if insight else "Insights appear after your first week."),
+            "followersChange": sum(i["followers_change"] or 0 for i in week),
+            "reach7d": sum((i["numbers"] or {}).get("reach", 0) for i in week),
+            "repliesSent7d": 0,
+            "insight": (f"{week[0]['summary']}\n\n{week[0]['actions']}" if week
+                        else "Your first insights arrive tonight at 11 pm."),
             "reels": [reel_out(r) for r in reels]}
 
 

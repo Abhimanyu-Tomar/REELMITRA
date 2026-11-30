@@ -36,6 +36,11 @@ _Updated 30 Nov 2026._
 - 30 Nov: email-code sign-in (Supabase Auth; skipped in demo mode); comment and DM
   auto-replies with keyword DMs (`backend/app/replies.py`, a `reply` job every 30 minutes per
   creator; brand DMs become push notifications). Tested with stand-in Instagram data.
-- Next: daily insights per creator, then accounts + Meta app to test with a real account.
+- 30 Nov: daily insights per creator (`backend/app/insights.py`, 23:00 IST): account
+  numbers, per-reel stats, busiest hours, Claude's summary and actions; stored in `insights`
+  (migration 0003), shown on Home, sent as a notification, and fed into the next reel's plan.
+- Website live at https://abhimanyu-tomar.github.io/REELMITRA/ (privacy, terms, data deletion).
+  The privacy contact email is still a placeholder: the owner picks it.
+- Next: accounts (Supabase, Meta app) to test with a real Instagram account.
 - Owner to-dos: Meta developer app + business verification + App Review (gates launch);
   Supabase, Expo, Play and Apple accounts; ReelMitra Instagram account.

@@ -71,8 +71,8 @@ def graph(method: str, path: str, token: str, **params) -> dict:
     return data
 
 
-def publish_reel(user_id: str, video_url: str, caption: str, first_comment: str = "") -> str:
-    """Post a reel from a URL Instagram can fetch; returns the permalink."""
+def publish_reel(user_id: str, video_url: str, caption: str, first_comment: str = "") -> tuple[str, str]:
+    """Post a reel from a URL Instagram can fetch; returns (media id, permalink)."""
     ig_user, token = token_for(user_id)
     container = graph("POST", f"{ig_user}/media", token, media_type="REELS", video_url=video_url,
                       caption=caption, share_to_feed="true")["id"]
@@ -90,7 +90,7 @@ def publish_reel(user_id: str, video_url: str, caption: str, first_comment: str 
             graph("POST", f"{media}/comments", token, message=first_comment)
         except RuntimeError:
             pass
-    return graph("GET", media, token, fields="permalink").get("permalink", "")
+    return media, graph("GET", media, token, fields="permalink").get("permalink", "")
 
 
 def stats(user_id: str) -> dict:

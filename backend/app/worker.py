@@ -8,7 +8,7 @@ import traceback
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from . import db, instagram, push, replies
+from . import db, insights, instagram, push, replies
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # repo root, for engine/
 from engine import pipeline  # noqa: E402
@@ -61,7 +61,8 @@ def run(job: dict) -> None:
             fmt = payload.get("format", "photo_motion")
             if not use_credit(user, fmt):
                 return
-            video, plan, caption, qc = pipeline.make_reel(profile(user), history(user), fmt, work)
+            video, plan, caption, qc = pipeline.make_reel(profile(user), history(user), fmt, work,
+                                                          insights.for_planner(user))
             save_reel(user, fmt, video, plan, caption, qc)
         elif kind == "edit_clip":
             clip = db.select("clips", id=payload["clip_id"])[0]
@@ -73,9 +74,13 @@ def run(job: dict) -> None:
             reel = db.select("reels", id=payload["reel_id"])[0]
             url = db.signed_url("reels", reel["video_path"], 3600)
             first = (reel.get("plan") or {}).get("first_comment", "")
-            link = instagram.publish_reel(user, url, reel["caption"], first)
-            db.update("reels", {"status": "posted", "permalink": link}, id=reel["id"])
+            media_id, link = instagram.publish_reel(user, url, reel["caption"], first)
+            db.update("reels", {"status": "posted", "permalink": link, "media_id": media_id}, id=reel["id"])
             push.notify(user, "Posted! 🎉", f"{reel['title']} is live.", reel_id=reel["id"])
+        elif kind == "insights":
+            insights.daily(user)
+            tomorrow = (datetime.now(timezone.utc) + timedelta(days=1)).replace(hour=17, minute=30, second=0)
+            db.insert("jobs", {"user_id": user, "kind": "insights", "run_at": tomorrow.isoformat()})
         elif kind == "reply":
             replies.reply_comments(user)
             replies.reply_dms(user)
@@ -92,6 +97,9 @@ def schedule_week() -> None:
         connected = bool(db.select("instagram_accounts", user_id=p["id"]))
         if connected and p["auto_replies"] and not db.select("jobs", user_id=p["id"], kind="reply", status="queued"):
             db.insert("jobs", {"user_id": p["id"], "kind": "reply"})
+        if connected and not db.select("jobs", user_id=p["id"], kind="insights", status="queued"):
+            db.insert("jobs", {"user_id": p["id"], "kind": "insights",  # 23:00 IST every night
+                               "run_at": now.replace(hour=17, minute=30, second=0, microsecond=0).isoformat()})
         if not connected or db.select("jobs", user_id=p["id"], kind="make_reel", status="queued"):
             continue
         fmts = [f for f in p["formats"] if f != "own_clip"] or ["photo_motion"]
