@@ -30,7 +30,7 @@ launch checklist.
 - The owner works from a phone: keep replies short and plain.
 
 ## Status
-_Updated 30 Nov 2026._
+_Updated 1 Dec 2026._
 - v0 pushed: onboarding, Home (approvals, stats), Create (clip → reel), Settings, reel
   preview; backend API + worker; engine tested on a beauty page with stand-in renders.
 - 30 Nov: email-code sign-in (Supabase Auth; skipped in demo mode); comment and DM
@@ -41,6 +41,10 @@ _Updated 30 Nov 2026._
   (migration 0003), shown on Home, sent as a notification, and fed into the next reel's plan.
 - Website live at https://abhimanyu-tomar.github.io/REELMITRA/ (privacy, terms, data deletion).
   Public contact email (owner's choice, on the legal pages): reelmitra.app@gmail.com.
-- Next: accounts (Supabase, Meta app) to test with a real Instagram account.
-- Owner to-dos: Meta developer app + business verification + App Review (gates launch);
+- 1 Dec: Meta developer app "ReelMitra" created (use case Other, type Business) with the
+  Instagram product (API setup with Instagram login); the owner's Instagram account is added
+  for testing. Business login redirect / deauthorize / data-deletion URLs wait for the hosted
+  backend. App secret stays with the owner (goes into the backend host's settings only).
+- Next: Supabase project, host the backend, then test with the owner's real account.
+- Owner to-dos: business verification + App Review (gates launch);
   Supabase, Expo, Play and Apple accounts; ReelMitra Instagram account.
