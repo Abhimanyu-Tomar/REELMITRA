@@ -51,6 +51,13 @@ _Updated 1 Dec 2026._
   key never goes in the repo or chat. `supabase/setup.sql` = all migrations, run once in the
   SQL Editor. Backend auth checks sessions via Supabase Auth (/auth/v1/user), so it works with
   legacy or new key formats.
-- Next: run setup.sql, email-code template, host the backend, test with the owner's account.
+- 1 Dec: database set up and verified (9 tables, RLS on all, claim_job, private buckets
+  `reels`/`clips`, waitlist insert from the site works). Auth: 6-digit email codes, site_url
+  set. A Supabase access token is saved on the owner's Default cloud environment (injected
+  for api.supabase.com), so sessions can use the Management API
+  (`/v1/projects/qdkemisjtkxixqvecruc/...`). Email templates can't change on the free plan
+  until custom SMTP is on: the owner sets Gmail SMTP (app password) in the dashboard, then a
+  session sets both templates (magic link/OTP + confirm sign-up) to show {{ .Token }}.
+- Next: SMTP + templates, host the backend, test with the owner's account.
 - Owner to-dos: business verification + App Review (gates launch);
   Supabase, Expo, Play and Apple accounts; ReelMitra Instagram account.
