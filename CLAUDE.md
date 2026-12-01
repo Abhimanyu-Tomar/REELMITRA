@@ -45,6 +45,7 @@ _Updated 1 Dec 2026._
   Instagram product (API setup with Instagram login); the owner's Instagram account is added
   for testing. Business login redirect / deauthorize / data-deletion URLs wait for the hosted
   backend. App secret stays with the owner (goes into the backend host's settings only).
+  Instagram App ID (public, the backend's IG_APP_ID): 29240061785656808.
 - Next: Supabase project, host the backend, then test with the owner's real account.
 - Owner to-dos: business verification + App Review (gates launch);
   Supabase, Expo, Play and Apple accounts; ReelMitra Instagram account.
