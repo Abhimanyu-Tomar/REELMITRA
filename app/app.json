@@ -58,8 +58,8 @@
     },
     "extra": {
       "apiUrl": "",
-      "supabaseUrl": "",
-      "supabaseAnonKey": "",
+      "supabaseUrl": "https://qdkemisjtkxixqvecruc.supabase.co",
+      "supabaseAnonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFka2VtaXNqdGt4aXhxdmVjcnVjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMTg0ODIsImV4cCI6MjExMTY5NDQ4Mn0.QZE0TJn0duzfjbpuRRil55Dv_h_7PHiQe3k1XrMvtYw",
       "eas": {
         "projectId": ""
       }

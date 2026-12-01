@@ -88,7 +88,8 @@
 <script>
 // Fill these from your Supabase project (Settings → API). The anon key is public by design;
 // the waitlist table only allows inserts.
-const SUPABASE_URL = '', SUPABASE_ANON_KEY = '';
+const SUPABASE_URL = 'https://qdkemisjtkxixqvecruc.supabase.co',
+  SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFka2VtaXNqdGt4aXhxdmVjcnVjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMTg0ODIsImV4cCI6MjExMTY5NDQ4Mn0.QZE0TJn0duzfjbpuRRil55Dv_h_7PHiQe3k1XrMvtYw';
 document.getElementById('waitlist').addEventListener('submit', async e => {
   e.preventDefault();
   const f = new FormData(e.target), msg = document.getElementById('msg');

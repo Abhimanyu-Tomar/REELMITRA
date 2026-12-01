@@ -7,8 +7,10 @@ from .settings import SUPABASE_SERVICE_KEY, SUPABASE_URL
 
 
 def _headers(extra: Optional[dict] = None) -> dict:
-    return {"apikey": SUPABASE_SERVICE_KEY, "Authorization": f"Bearer {SUPABASE_SERVICE_KEY}",
-            "Content-Type": "application/json", **(extra or {})}
+    h = {"apikey": SUPABASE_SERVICE_KEY, "Content-Type": "application/json"}
+    if SUPABASE_SERVICE_KEY.count(".") == 2:  # a legacy service_role JWT
+        h["Authorization"] = f"Bearer {SUPABASE_SERVICE_KEY}"
+    return {**h, **(extra or {})}
 
 
 def select(table: str, **filters: Any) -> list:

@@ -4,29 +4,32 @@ import hashlib
 import hmac
 import json
 import time
-from functools import lru_cache
 
-import jwt
+import httpx
 from fastapi import Header, HTTPException
 
-from .settings import STATE_SECRET, SUPABASE_URL
-
-
-@lru_cache
-def _jwks() -> jwt.PyJWKClient:
-    return jwt.PyJWKClient(f"{SUPABASE_URL}/auth/v1/.well-known/jwks.json")
+from .settings import STATE_SECRET, SUPABASE_ANON_KEY, SUPABASE_SERVICE_KEY, SUPABASE_URL
 
 
 def current_user(authorization: str = Header(default="")) -> str:
+    """Ask Supabase Auth whose session this is. Works with legacy (HS256) and new asymmetric
+    signing keys alike, and respects sign-outs."""
     token = authorization.removeprefix("Bearer ").strip()
     if not token:
         raise HTTPException(401, "Sign in first.")
-    try:
-        key = _jwks().get_signing_key_from_jwt(token).key
-        claims = jwt.decode(token, key, algorithms=["ES256", "RS256"], audience="authenticated")
-    except Exception as e:
-        raise HTTPException(401, f"Session expired: {e}")
-    return claims["sub"]
+    cached = _seen.get(token)
+    if cached and cached[1] > time.time():
+        return cached[0]
+    r = httpx.get(f"{SUPABASE_URL}/auth/v1/user", timeout=15,
+                  headers={"apikey": SUPABASE_ANON_KEY or SUPABASE_SERVICE_KEY, "Authorization": f"Bearer {token}"})
+    if r.status_code != 200:
+        raise HTTPException(401, "Session expired. Sign in again.")
+    user = r.json()["id"]
+    _seen[token] = (user, time.time() + 60)
+    return user
+
+
+_seen: dict = {}
 
 
 def sign_state(data: dict, ttl: int = 600) -> str:

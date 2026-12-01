@@ -46,6 +46,11 @@ _Updated 1 Dec 2026._
   for testing. Business login redirect / deauthorize / data-deletion URLs wait for the hosted
   backend. App secret stays with the owner (goes into the backend host's settings only).
   Instagram App ID (public, the backend's IG_APP_ID): 29240061785656808.
-- Next: Supabase project, host the backend, then test with the owner's real account.
+- 1 Dec: Supabase project `qdkemisjtkxixqvecruc` (Mumbai). Its URL and anon key are in
+  app/app.json and site/index.html (public by design; RLS protects data). The service_role
+  key never goes in the repo or chat. `supabase/setup.sql` = all migrations, run once in the
+  SQL Editor. Backend auth checks sessions via Supabase Auth (/auth/v1/user), so it works with
+  legacy or new key formats.
+- Next: run setup.sql, email-code template, host the backend, test with the owner's account.
 - Owner to-dos: business verification + App Review (gates launch);
   Supabase, Expo, Play and Apple accounts; ReelMitra Instagram account.
