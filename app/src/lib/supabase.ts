@@ -5,8 +5,10 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import Constants from 'expo-constants';
 
 // From app.json -> expo.extra (the anon key is public by design; row-level security protects data).
-const url: string = Constants.expoConfig?.extra?.supabaseUrl ?? '';
-const anonKey: string = Constants.expoConfig?.extra?.supabaseAnonKey ?? '';
+// EXPO_PUBLIC_DEMO=1 (the web demo on the website) skips sign-in entirely.
+const demo = process.env.EXPO_PUBLIC_DEMO === '1';
+const url: string = demo ? '' : Constants.expoConfig?.extra?.supabaseUrl ?? '';
+const anonKey: string = demo ? '' : Constants.expoConfig?.extra?.supabaseAnonKey ?? '';
 
 export const supabase: SupabaseClient | null = url && anonKey
   ? createClient(url, anonKey, {

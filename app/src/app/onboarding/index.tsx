@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { Text, View } from 'react-native';
 
 import { Body, Brand, Button, Card, Screen, usePalette } from '@/components/ui';
+import { supabase } from '@/lib/supabase';
 
 const POINTS = [
   ['🎬', 'Reels made for you', 'Edits your own clips, or makes realistic AI reels for your niche.'],
@@ -33,7 +34,7 @@ export default function Welcome() {
         </Card>
       ))}
       <View style={{ marginTop: 12 }}>
-        <Button title="Set up my page · 2 minutes" onPress={() => router.push('/onboarding/signin')} />
+        <Button title="Set up my page · 2 minutes" onPress={() => router.push(supabase ? '/onboarding/signin' : '/onboarding/niche')} />
       </View>
     </Screen>
   );

@@ -3,7 +3,7 @@ name: Publish website
 on:
   push:
     branches: [main]
-    paths: ["site/**"]
+    paths: ["site/**", "app/**", ".github/workflows/site.yml"]
   workflow_dispatch:
 
 permissions:
@@ -23,6 +23,24 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      # The app's web demo (sample data, no sign-in) at /REELMITRA/app/
+      - name: Build the web demo
+        working-directory: app
+        env:
+          EXPO_PUBLIC_DEMO: "1"
+        run: |
+          npm ci --no-audit --no-fund
+          node -e "const f='app.json',c=require('./'+f);c.expo.experiments={...c.expo.experiments,baseUrl:'/REELMITRA/app'};require('fs').writeFileSync(f,JSON.stringify(c,null,2))"
+          npx expo export --platform web --output-dir ../site/app
+          cp ../site/app/index.html ../site/404.html   # deep links like /app/create load the app too
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

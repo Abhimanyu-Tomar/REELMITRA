@@ -58,6 +58,12 @@ _Updated 1 Dec 2026._
   (`/v1/projects/qdkemisjtkxixqvecruc/...`). Email templates can't change on the free plan
   until custom SMTP is on: the owner sets Gmail SMTP (app password) in the dashboard, then a
   session sets both templates (magic link/OTP + confirm sign-up) to show {{ .Token }}.
-- Next: SMTP + templates, host the backend, test with the owner's account.
+- 1 Dec: custom SMTP (Gmail, reelmitra.app@gmail.com) is set and both templates show the
+  6-digit code, but a test send failed ("Error sending confirmation email"): the Gmail app
+  password needs redoing by the owner (2-Step Verification on, 16 letters without spaces).
+- 1 Dec: web demo (sample data, no sign-in: EXPO_PUBLIC_DEMO=1) is built by site.yml and
+  published at https://abhimanyu-tomar.github.io/REELMITRA/app/ (also what Meta reviewers
+  will use: Instagram Login App Review is web-only).
+- Next: fix SMTP, host the backend, test with the owner's account.
 - Owner to-dos: business verification + App Review (gates launch);
   Supabase, Expo, Play and Apple accounts; ReelMitra Instagram account.
