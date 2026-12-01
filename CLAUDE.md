@@ -64,6 +64,11 @@ _Updated 1 Dec 2026._
 - 1 Dec: web demo (sample data, no sign-in: EXPO_PUBLIC_DEMO=1) is built by site.yml and
   published at https://abhimanyu-tomar.github.io/REELMITRA/app/ (also what Meta reviewers
   will use: Instagram Login App Review is web-only).
-- Next: fix SMTP, host the backend, test with the owner's account.
+- 1 Dec: Dockerfile (python:3.12-slim; PROCESS=api|worker) for Railway, two services from
+  one repo (README "Deploy the backend on Railway"). Checked by running the API and loading the
+  worker in the container's folder layout (no Docker daemon in cloud sessions).
+  TOKEN_KEY accepts any long random string (Railway ${{secret(48)}}).
+- Next: owner sets the Gmail app password (SMTP) and creates the Railway services; then a
+  session sets apiUrl, the Meta business-login URLs, and tests with the owner's account.
 - Owner to-dos: business verification + App Review (gates launch);
   Supabase, Expo, Play and Apple accounts; ReelMitra Instagram account.

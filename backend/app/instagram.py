@@ -23,7 +23,13 @@ def authorize_url(state: str) -> str:
 
 
 def _fernet() -> Fernet:
-    return Fernet(TOKEN_KEY.encode())
+    """TOKEN_KEY may be a Fernet key or any long random string (e.g. Railway's ${{secret(48)}})."""
+    if not TOKEN_KEY:
+        raise RuntimeError("TOKEN_KEY is not set")
+    try:
+        return Fernet(TOKEN_KEY.encode())
+    except ValueError:
+        return Fernet(base64.urlsafe_b64encode(hashlib.sha256(TOKEN_KEY.encode()).digest()))
 
 
 def connect(user_id: str, code: str) -> str:

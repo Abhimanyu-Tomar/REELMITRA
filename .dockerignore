@@ -1,0 +1,8 @@
+app/
+site/
+marketing/
+brand/
+supabase/
+**/__pycache__
+**/node_modules
+**/.env

@@ -48,6 +48,22 @@ Backend environment: `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, `PUBLIC_URL`, `IG_A
 `IG_APP_SECRET`, `TOKEN_KEY` (Fernet key), `STATE_SECRET`, `ANTHROPIC_API_KEY`,
 `REPLICATE_API_TOKEN`.
 
+## Deploy the backend on Railway
+
+One image (`Dockerfile`), two services from this repo:
+
+1. railway.com → New Project → **Deploy from GitHub repo** → REELMITRA. This first service is the
+   **API**: Settings → Networking → **Generate Domain** (this is `PUBLIC_URL`).
+2. Project → **Variables** (shared by both services): `SUPABASE_URL`, `SUPABASE_ANON_KEY`,
+   `SUPABASE_SERVICE_KEY`, `IG_APP_ID`, `IG_APP_SECRET`, `ANTHROPIC_API_KEY`,
+   `REPLICATE_API_TOKEN`, `PUBLIC_URL` (https://<the generated domain>),
+   `TOKEN_KEY=${{secret(48)}}`, `STATE_SECRET=${{secret(48)}}`.
+3. **New service → GitHub repo → REELMITRA** again; Variables: `PROCESS=worker`. No domain.
+4. Meta → Instagram → API setup with Instagram login → Business login settings:
+   OAuth redirect `PUBLIC_URL/instagram/callback`, deauthorize `PUBLIC_URL/instagram/deauthorize`,
+   data deletion `PUBLIC_URL/instagram/data-deletion`.
+5. Set `expo.extra.apiUrl` in `app/app.json` to `PUBLIC_URL`.
+
 ## Launch checklist
 
 **Accounts (owner)**
